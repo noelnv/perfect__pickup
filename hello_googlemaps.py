@@ -9,7 +9,7 @@ arrival_time = int(time.mktime(time.strptime('2017-07-05 12:34:00', '%Y-%m-%d %H
 print(arrival_time)
 
 result = gmaps.distance_matrix(origins="915 N Countryside Dr",
-                               destinations="ORD",
+                               destinations="KORD",
                                arrival_time=arrival_time)
 
 

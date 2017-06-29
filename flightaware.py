@@ -1,5 +1,8 @@
 import requests
+import logging
 from requests.auth import HTTPBasicAuth
+
+logging.basicConfig(level=logging.DEBUG)
 
 _base_url = 'https://flightxml.flightaware.com/json/FlightXML2'
 
@@ -14,10 +17,12 @@ class Client:
 
         params = {
             'ident': ident,
-            'howmany': howmany
+            'howMany': howmany
         }
 
         response = requests.get(url, params, auth=self.auth)
+        response.raise_for_status()
+        logging.debug(response.text)
         return response.json()
 
 

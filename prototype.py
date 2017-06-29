@@ -1,18 +1,29 @@
-import config
-import flightaware
+import dao
+
+dao = dao.DAO()
 
 # UA336
 flightId = input('Please enter your flight number: ')
 
-params = {
-    'flightId': flightId
-}
+flights = dao.flights_by_flight_number(flightId)
 
-faClient = flightaware.Client(config.FLIGHT_AWARE_USERNAME, config.FLIGHT_AWARE_API_KEY)
+i = 1
+for flight in flights:
+    print(str(i) + ") " + str(flight))
+    print()
+    i += 1
 
-data = faClient.flight_info(flightId, 15)
+flightIndex = int(input('Which flight? ')) - 1
 
-print(data)
+myFlight = flights[flightIndex]
+
+fromAddr = input('From what address would you leave for the airport? ')
+
+trip = dao.trip_to_airport(myFlight, fromAddr)
+
+print(trip)
+
+
 
 
 
