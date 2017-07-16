@@ -1,0 +1,121 @@
+swagger: '2.0'
+info:
+  description: This is the perfect pickup api
+  version: 1.0.0
+  title: Perfect Pickup
+host: api.blar
+basePath: /v1
+tags:
+  - name: flight
+    description: Flights
+  - name: drive
+    description: Drives
+schemes:
+  - https
+paths:
+  '/flight/{id}':
+    get:
+      tags:
+        - flight
+      summary: Get a flight by its flight id
+      description: ''
+      operationId: getFlight
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: id
+          description: The flight id
+          required: true
+          type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/Flight'
+  /drive:
+    post:
+      tags:
+        - drive
+      summary: determine a drive to the airport
+      description: determine a drive to the airport
+      operationId: computeDrive
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: request
+          description: The request object
+          required: true
+          schema:
+            $ref: '#/definitions/DriveRequest'
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/Drive'
+definitions:
+  Flight:
+    type: object
+    properties:
+      id:
+        type: string
+      origin:
+        type: string
+      origin_city:
+        type: string
+      origin_name:
+        type: string
+      filed_departure_time:
+        type: integer
+        format: int64
+      actual_departure_time:
+        type: integer
+        format: int64
+      destination:
+        type: string
+      destination_city:
+        type: string
+      destination_name:
+        type: string
+      estimated_arrival_time:
+        type: integer
+        format: int64
+      actual_arrival_time:
+        type: integer
+        format: int64
+    xml:
+      name: Flight
+  Drive:
+    type: object
+    properties:
+      origin_address:
+        type: string
+      destination_address:
+        type: string
+      duration_text:
+        type: string
+      duration_value:
+        type: number
+        format: double
+      distance_text:
+        type: string
+      distance_value:
+        type: number
+        format: double
+      departure_time:
+        type: integer
+        format: int64
+    xml:
+      name: Drive
+  DriveRequest:
+    type: object
+    properties:
+      origin_address:
+        type: string
+      flight:
+        $ref: '#/definitions/Flight'
